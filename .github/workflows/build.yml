@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile cs16_cheat.cpp
+        run: g++ -std=c++17 -Wall -Wextra -pedantic cs16_cheat.cpp -o cs16_cheat
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cs16-cheat-build
+          path: cs16_cheat
