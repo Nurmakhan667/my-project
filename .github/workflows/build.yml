@@ -11,17 +11,22 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up MSVC developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Compile cs16_cheat.cpp
-        run: g++ -std=c++17 -Wall -Wextra -pedantic cs16_cheat.cpp -o cs16_cheat
+        shell: pwsh
+        run: |
+          cl /nologo /std:c++17 /LD /EHsc /O2 cs16_cheat.cpp /Fe:cs16_cheat.dll /link opengl32.lib psapi.lib gdi32.lib kernel32.lib user32.lib
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: cs16-cheat-build
-          path: cs16_cheat
+          path: cs16_cheat.dll
